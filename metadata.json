@@ -1,0 +1,6 @@
+{
+  "name": "CONCEPT HOUSE — Handcrafted Educational Wooden Toys",
+  "description": "Handcrafted Indian beechwood and hardwood toys painted with EN-71 non-toxic finishes to spark spatial thinking, curiosity, and screen-free play for ages 1 to 12.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

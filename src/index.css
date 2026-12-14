@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-family: var(--font-sans);
+    color: #0f172a;
+    background-color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle SVG scene animations with reduced-motion respect */
+@keyframes childBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+@keyframes armStack {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+@keyframes blockMid {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes blockTop {
+  0%, 100% { transform: translateY(-16px); }
+  45%, 75% { transform: translateY(0); }
+}
+@keyframes rocketFly {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(14px, -14px); }
+}
+@keyframes armWave {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-12deg); }
+}
+@keyframes trainRide {
+  0%, 100% { transform: translateX(-16px); }
+  50% { transform: translateX(26px); }
+}
+@keyframes steamRise {
+  0% { transform: translateY(4px) scale(0.8); opacity: 0.85; }
+  100% { transform: translateY(-16px) scale(1.25); opacity: 0; }
+}
+@keyframes botHop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes topWobble {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(6deg); }
+}
+
+.anim-child-bob { animation: childBob 2.6s ease-in-out infinite; transform-origin: center bottom; }
+.anim-arm-stack { animation: armStack 2.6s ease-in-out infinite; transform-origin: 136px 139px; }
+.anim-block-mid { animation: blockMid 2.6s ease-in-out infinite; }
+.anim-block-top { animation: blockTop 2.6s ease-in-out infinite; }
+.anim-rocket-fly { animation: rocketFly 3s ease-in-out infinite; }
+.anim-arm-wave { animation: armWave 2.2s ease-in-out infinite; transform-origin: 158px 134px; }
+.anim-train-ride { animation: trainRide 4s ease-in-out infinite; }
+.anim-steam { animation: steamRise 1.8s ease-out infinite; }
+.anim-bot-hop { animation: botHop 1.8s ease-in-out infinite; }
+.anim-top-spin { animation: topWobble 1.2s ease-in-out infinite; transform-origin: 312px 199px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-child-bob,
+  .anim-arm-stack,
+  .anim-block-mid,
+  .anim-block-top,
+  .anim-rocket-fly,
+  .anim-arm-wave,
+  .anim-train-ride,
+  .anim-steam,
+  .anim-bot-hop,
+  .anim-top-spin {
+    animation: none !important;
+  }
+}
